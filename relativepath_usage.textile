@@ -1,6 +1,6 @@
 it is a pity for to forget the usage.
 
-reletivepath source code:
+relativepath source code:
 import os
 
 p1='/home/suselslpp/Documents/python/file_deal/testcase_deal/funtion_two/function_one/sub_function/function_file2.txt'
