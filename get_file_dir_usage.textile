@@ -1,0 +1,70 @@
+print "="*80
+def VisitDir(arg,dirname,names):
+  print arg
+  for filespath in names:
+    print os.path.join(dirname,filespath)
+path=os.getcwd()
+source code:
+import os
+os.path.walk(path,VisitDir,'test')
+print "="*80
+
+def VisitDir1(path):
+  for root,dirs,files in os.walk(path):
+    for dirt in dirs:
+      print os.path.join(root,dirt)
+    for filespath in files:
+      print os.path.join(root,filespath)
+
+VisitDir1(path)
+
+print "="*80
+
+result ：
+================================================================================
+test
+E:\python\changefilename\changefilename.py
+E:\python\changefilename\changefilenamebyfile.py
+E:\python\changefilename\changetext1.txt
+E:\python\changefilename\changetext2.txt
+E:\python\changefilename\dir1
+E:\python\changefilename\dir2
+E:\python\changefilename\newfilename.txt
+E:\python\changefilename\oldfilename.txt
+test
+E:\python\changefilename\dir1\changetext1.txt
+E:\python\changefilename\dir1\in1dir1
+E:\python\changefilename\dir1\in1dir2
+test
+E:\python\changefilename\dir1\in1dir1\changetext1.txt
+E:\python\changefilename\dir1\in1dir1\in2dir1
+E:\python\changefilename\dir1\in1dir1\in2dir2
+test
+E:\python\changefilename\dir1\in1dir1\in2dir1\changetext1.txt
+test
+E:\python\changefilename\dir1\in1dir1\in2dir2\changetext1.txt
+test
+E:\python\changefilename\dir1\in1dir2\changetext1.txt
+test
+E:\python\changefilename\dir2\changetext1.txt
+================================================================================
+E:\python\changefilename\dir1
+E:\python\changefilename\dir2
+E:\python\changefilename\changefilename.py
+E:\python\changefilename\changefilenamebyfile.py
+E:\python\changefilename\changetext1.txt
+E:\python\changefilename\changetext2.txt
+E:\python\changefilename\newfilename.txt
+E:\python\changefilename\oldfilename.txt
+E:\python\changefilename\dir1\in1dir1
+E:\python\changefilename\dir1\in1dir2
+E:\python\changefilename\dir1\changetext1.txt
+E:\python\changefilename\dir1\in1dir1\in2dir1
+E:\python\changefilename\dir1\in1dir1\in2dir2
+E:\python\changefilename\dir1\in1dir1\changetext1.txt
+E:\python\changefilename\dir1\in1dir1\in2dir1\changetext1.txt
+E:\python\changefilename\dir1\in1dir1\in2dir2\changetext1.txt
+E:\python\changefilename\dir1\in1dir2\changetext1.txt
+E:\python\changefilename\dir2\changetext1.txt
+================================================================================
+>>> 
