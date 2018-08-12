@@ -1,0 +1,67 @@
+it is a pity for to forget the usage.
+
+reletivepath source code:
+import os
+
+p1='/home/suselslpp/Documents/python/file_deal/testcase_deal/funtion_two/function_one/sub_function/function_file2.txt'
+p2='/home/suselslpp/Documents/python/file_deal/testcase_deal/function_one/sub_function/function_file.txt'
+pb='/home/suselslpp/Documents/python/file_deal'
+subsame=0
+fatherdir=''
+changetext=''
+p1path1,p1name1=os.path.split(p1)
+p1path2,p1name2=os.path.split(p2)
+print p1path1
+print p1name1
+print p1path2
+print p1name2
+
+path1=os.path.relpath(p1path1,pb)
+path2=os.path.relpath(p1path2,pb)
+print path1
+print path2
+#string split
+path1list=path1.split('\\')
+path2list=path2.split('\\')
+print path1list
+print path2list
+len1=len(path1list)
+len2=len(path2list)
+
+print len1
+print len2
+if len1<=len2:
+  templen=len1
+else:
+  templen=len2
+  
+for i in range(templen):
+  if path1list[i]==path2list[i]:
+     subsame=subsame+1
+  else:
+    break
+
+for j in range(len2-subsame):
+  fatherdir=fatherdir+'/'+'..'
+  
+for k in range(subsame,len1):
+  changetext=changetext+'/'+path1list[k]
+  
+final=fatherdir+changetext
+
+print final
+
+run result:
+===================== RESTART: E:\python\reletivepath.py =====================
+/home/suselslpp/Documents/python/file_deal/testcase_deal/funtion_two/function_one/sub_function
+function_file2.txt
+/home/suselslpp/Documents/python/file_deal/testcase_deal/function_one/sub_function
+function_file.txt
+testcase_deal\funtion_two\function_one\sub_function
+testcase_deal\function_one\sub_function
+['testcase_deal', 'funtion_two', 'function_one', 'sub_function']
+['testcase_deal', 'function_one', 'sub_function']
+4
+3
+/../../funtion_two/function_one/sub_function
+>>> 
